@@ -1,0 +1,41 @@
+--- a/include/Game/Player.hpp
++++ b/include/Game/Player.hpp
+@@ -23,7 +23,7 @@
+         auto GetVisualDrawOrder() const -> uint8_t override;  
+ 
+         auto OnCollidedWith(ICollidable* const t_collidable) -> void override;
+-        auto GetPhysicsLayer() const -> uint8_t override;
++        auto GetPhysicsLayer() const -> Physics::Layer override;
+ 
+     private:
+         Vec2<float> m_Position{};
+--- a/src/Game/Player.cpp
++++ b/src/Game/Player.cpp
+@@ -2,7 +2,7 @@
+ 
+ #include <Arduino.h>
+ 
+-#include "Scene.hpp"s
++#include "Scene.hpp"
+ #include "Vec2.hpp"
+ #include "Collidable.hpp"
+ #include "Constant.hpp"
+@@ -78,14 +78,14 @@
+ 
+     auto Player::OnCollidedWith(ICollidable *const t_collidable) -> void
+     {
+-        if (t_collidable->GetPhysicsLayer() == Constant::PhysicsLayer::Enemy)
++        if (t_collidable->GetPhysicsLayer() == Physics::Layer::Enemy)
+         {
+             Application::SwitchToScene::GameOver();
+         }
+     }
+ 
+-    auto Player::GetPhysicsLayer() const -> uint8_t
++    auto Player::GetPhysicsLayer() const -> Physics::Layer
+     {
+-        return Constant::PhysicsLayer::Player;
++        return Physics::Layer::Player;
+     }
+ }
+\ No newline at end of file
